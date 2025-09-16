@@ -1,0 +1,100 @@
+<div class="profile-container">
+  <div class="profile-header">
+    <h1>Profile Settings</h1>
+    <button class="btn-edit" (click)="toggleEdit()" *ngIf="!isEditing">
+      <span class="material-icons">edit</span>
+      Edit Profile
+    </button>
+  </div>
+
+  <div class="profile-content" *ngIf="currentUser">
+    <!-- Profile Avatar Section -->
+    <div class="avatar-section">
+      <div class="profile-avatar">
+        <span class="material-icons">{{ currentUser.type === 'provider' ? 'business' : 'person' }}</span>
+      </div>
+      <div class="avatar-info">
+        <h2>{{ currentUser.name }}</h2>
+        <p class="user-type">{{ currentUser.type === 'provider' ? 'Service Provider' : 'Customer' }}</p>
+        <span class="status-badge" *ngIf="currentUser.type === 'provider'" [class]="'status-' + currentUser.status">
+          {{ currentUser.status }}
+        </span>
+      </div>
+    </div>
+
+    <!-- Basic Information -->
+    <div class="info-section">
+      <h3>Basic Information</h3>
+      <div class="info-grid">
+        <div class="info-item">
+          <label>Full Name</label>
+          <input *ngIf="isEditing" type="text" [(ngModel)]="currentUser.name" class="form-input">
+          <span *ngIf="!isEditing" class="info-value">{{ currentUser.name }}</span>
+        </div>
+        
+        <div class="info-item">
+          <label>Email Address</label>
+          <input *ngIf="isEditing" type="email" [(ngModel)]="currentUser.email" class="form-input">
+          <span *ngIf="!isEditing" class="info-value">{{ currentUser.email }}</span>
+        </div>
+
+        <div class="info-item">
+          <label>Account Type</label>
+          <span class="info-value">{{ currentUser.type === 'provider' ? 'Service Provider' : 'Customer' }}</span>
+        </div>
+
+        <div class="info-item">
+          <label>Member Since</label>
+          <span class="info-value">{{ (currentUser?.createdAt | date:'MMM yyyy') || 'N/A' }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Provider Specific Information -->
+    <div class="info-section" *ngIf="currentUser.type === 'provider'">
+      <h3>Provider Details</h3>
+      <div class="info-grid">
+        <div class="info-item full-width">
+          <label>Business Address</label>
+          <textarea *ngIf="isEditing" [(ngModel)]="currentUser.address" class="form-textarea" rows="3"></textarea>
+          <span *ngIf="!isEditing" class="info-value">{{ currentUser?.address || 'Not provided' }}</span>
+        </div>
+
+        <div class="info-item full-width">
+          <label>Services Offered</label>
+          <div *ngIf="!isEditing" class="services-list">
+            <span class="service-tag" *ngFor="let service of currentUser?.services || []">{{ service }}</span>
+          </div>
+          <input *ngIf="isEditing" type="text" [(ngModel)]="currentUser.services" class="form-input" placeholder="Enter services separated by commas">
+        </div>
+
+        <div class="info-item">
+          <label>ID Proof Type</label>
+          <select *ngIf="isEditing" [(ngModel)]="currentUser.idProofType" class="form-select">
+            <option value="aadhar">Aadhar Card</option>
+            <option value="pan">PAN Card</option>
+            <option value="voter">Voter ID</option>
+          </select>
+          <span *ngIf="!isEditing" class="info-value">{{ currentUser?.idProofType || 'Not provided' }}</span>
+        </div>
+
+        <div class="info-item">
+          <label>Verification Status</label>
+          <span class="status-badge" [ngClass]="'status-' + (currentUser?.status || 'pending')">{{ currentUser?.status || 'pending' }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons" *ngIf="isEditing">
+      <button class="btn-save" (click)="saveProfile()">
+        <span class="material-icons">save</span>
+        Save Changes
+      </button>
+      <button class="btn-cancel" (click)="cancelEdit()">
+        <span class="material-icons">cancel</span>
+        Cancel
+      </button>
+    </div>
+  </div>
+</div>

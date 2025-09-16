@@ -1,0 +1,508 @@
+<div class="admin-container">
+  <!-- Admin Header -->
+  <div class="admin-header">
+    <div class="header-left">
+      <h1>Local Saathi Admin Panel</h1>
+    </div>
+    <div class="header-right">
+      <button class="btn-logout" (click)="logout()">
+        <span class="material-icons">logout</span>
+        Logout
+      </button>
+    </div>
+  </div>
+
+  <!-- Admin Navigation -->
+  <div class="admin-nav">
+    <button class="nav-btn" [class.active]="activeTab === 'dashboard'" (click)="setActiveTab('dashboard')">
+      <span class="material-icons">dashboard</span>
+      Dashboard
+    </button>
+    <button class="nav-btn" [class.active]="activeTab === 'users'" (click)="setActiveTab('users')">
+      <span class="material-icons">people</span>
+      Users
+    </button>
+    <button class="nav-btn" [class.active]="activeTab === 'providers'" (click)="setActiveTab('providers')">
+      <span class="material-icons">business</span>
+      Providers
+    </button>
+    <button class="nav-btn" [class.active]="activeTab === 'categories'" (click)="setActiveTab('categories')">
+      <span class="material-icons">category</span>
+      Categories
+    </button>
+    <button class="nav-btn" [class.active]="activeTab === 'services'" (click)="setActiveTab('services')">
+      <span class="material-icons">build</span>
+      Services
+    </button>
+    <button class="nav-btn" [class.active]="activeTab === 'bookings'" (click)="setActiveTab('bookings')">
+      <span class="material-icons">book</span>
+      Bookings
+    </button>
+  </div>
+
+  <!-- Admin Content -->
+  <div class="admin-content">
+    
+    <!-- Dashboard Tab -->
+    <div class="tab-content" *ngIf="activeTab === 'dashboard'">
+      <h2>Dashboard Overview</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon users">
+            <span class="material-icons">people</span>
+          </div>
+          <div class="stat-info">
+            <h3>{{ stats.totalUsers }}</h3>
+            <p>Total Users</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon providers">
+            <span class="material-icons">business</span>
+          </div>
+          <div class="stat-info">
+            <h3>{{ stats.totalProviders }}</h3>
+            <p>Total Providers</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon services">
+            <span class="material-icons">build</span>
+          </div>
+          <div class="stat-info">
+            <h3>{{ stats.totalServices }}</h3>
+            <p>Total Services</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon bookings">
+            <span class="material-icons">book</span>
+          </div>
+          <div class="stat-info">
+            <h3>{{ stats.totalBookings }}</h3>
+            <p>Total Bookings</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon pending">
+            <span class="material-icons">pending</span>
+          </div>
+          <div class="stat-info">
+            <h3>{{ stats.pendingProviders }}</h3>
+            <p>Pending Approvals</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon revenue">
+            <span class="material-icons">currency_rupee</span>
+          </div>
+          <div class="stat-info">
+            <h3>₹{{ stats.revenue }}</h3>
+            <p>Total Revenue</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Users Tab -->
+    <div class="tab-content" *ngIf="activeTab === 'users'">
+      <div class="section-header">
+        <h2>User Management</h2>
+        <button class="btn-primary" (click)="showAddUserModal = true">
+          <span class="material-icons">add</span>
+          Add User
+        </button>
+      </div>
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Join Date</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let user of users">
+              <td>{{ user.id }}</td>
+              <td>{{ user.name }}</td>
+              <td>{{ user.email }}</td>
+              <td>{{ user.joinDate }}</td>
+              <td><span class="status-badge status-{{ user.status }}">{{ user.status }}</span></td>
+              <td>
+                <button class="btn-action edit" (click)="editUser(user)">Edit</button>
+                <button class="btn-action view">View</button>
+                <button class="btn-action block">Block</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Providers Tab -->
+    <div class="tab-content" *ngIf="activeTab === 'providers'">
+      <div class="section-header">
+        <h2>Provider Management</h2>
+        <button class="btn-primary" (click)="showAddProviderModal = true">
+          <span class="material-icons">add</span>
+          Add Provider
+        </button>
+      </div>
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Services</th>
+              <th>Status</th>
+              <th>Join Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let provider of providers">
+              <td>{{ provider.id }}</td>
+              <td>{{ provider.name }}</td>
+              <td>{{ provider.email }}</td>
+              <td>{{ provider.services.join(', ') }}</td>
+              <td><span class="status-badge status-{{ provider.status }}">{{ provider.status }}</span></td>
+              <td>{{ provider.joinDate }}</td>
+              <td>
+                <button class="btn-action edit" (click)="editProvider(provider)">Edit</button>
+                <button class="btn-action approve" *ngIf="provider.status === 'pending'" (click)="approveProvider(provider.id)">Approve</button>
+                <button class="btn-action reject" *ngIf="provider.status === 'pending'" (click)="rejectProvider(provider.id)">Reject</button>
+                <button class="btn-action view" *ngIf="provider.status !== 'pending'">View</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Categories Tab -->
+    <div class="tab-content" *ngIf="activeTab === 'categories'">
+      <h2>Category Management</h2>
+      
+      <!-- Add Category Form -->
+      <div class="form-section">
+        <h3>Add New Category</h3>
+        <form (ngSubmit)="addCategory()" class="admin-form">
+          <div class="form-row">
+            <input type="text" [(ngModel)]="newCategory.name" name="name" placeholder="Category Name" required>
+            <input type="text" [(ngModel)]="newCategory.icon" name="icon" placeholder="Material Icon Name" required>
+          </div>
+          <textarea [(ngModel)]="newCategory.description" name="description" placeholder="Category Description" required></textarea>
+          <button type="submit" class="btn-primary">Add Category</button>
+        </form>
+      </div>
+
+      <!-- Categories List -->
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Description</th>
+              <th>Icon</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let category of categories">
+              <td>{{ category.id }}</td>
+              <td>{{ category.name }}</td>
+              <td>{{ category.description }}</td>
+              <td><span class="material-icons">{{ category.icon }}</span></td>
+              <td><span class="status-badge status-{{ category.isActive ? 'active' : 'inactive' }}">{{ category.isActive ? 'Active' : 'Inactive' }}</span></td>
+              <td>
+                <button class="btn-action edit" (click)="editCategory(category)">Edit</button>
+                <button class="btn-action delete" (click)="deleteCategory(category.id)">Delete</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Services Tab -->
+    <div class="tab-content" *ngIf="activeTab === 'services'">
+      <h2>Service Management</h2>
+      
+      <!-- Add Service Form -->
+      <div class="form-section">
+        <h3>Add New Service</h3>
+        <form (ngSubmit)="addService()" class="admin-form">
+          <div class="form-row">
+            <input type="text" [(ngModel)]="newService.name" name="name" placeholder="Service Name" required>
+            <select [(ngModel)]="newService.categoryId" name="categoryId" required>
+              <option value="">Select Category</option>
+              <option *ngFor="let category of categories" [value]="category.id">{{ category.name }}</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <input type="number" [(ngModel)]="newService.basePrice" name="basePrice" placeholder="Base Price" required>
+            <input type="text" [(ngModel)]="newService.duration" name="duration" placeholder="Duration (e.g. 1-2 hours)" required>
+          </div>
+          <textarea [(ngModel)]="newService.description" name="description" placeholder="Service Description" required></textarea>
+          <button type="submit" class="btn-primary">Add Service</button>
+        </form>
+      </div>
+
+      <!-- Services List -->
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Duration</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let service of services">
+              <td>{{ service.id }}</td>
+              <td>{{ service.name }}</td>
+              <td>{{ service.categoryId }}</td>
+              <td>₹{{ service.basePrice }}</td>
+              <td>{{ service.duration }}</td>
+              <td><span class="status-badge status-{{ service.isActive ? 'active' : 'inactive' }}">{{ service.isActive ? 'Active' : 'Inactive' }}</span></td>
+              <td>
+                <button class="btn-action edit" (click)="editService(service)">Edit</button>
+                <button class="btn-action delete" (click)="deleteService(service.id)">Delete</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Bookings Tab -->
+    <div class="tab-content" *ngIf="activeTab === 'bookings'">
+      <h2>Booking Management</h2>
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>User</th>
+              <th>Provider</th>
+              <th>Service</th>
+              <th>Amount</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let booking of bookings">
+              <td>{{ booking.id }}</td>
+              <td>{{ booking.user }}</td>
+              <td>{{ booking.provider }}</td>
+              <td>{{ booking.service }}</td>
+              <td>₹{{ booking.amount }}</td>
+              <td>{{ booking.date }}</td>
+              <td><span class="status-badge status-{{ booking.status }}">{{ booking.status }}</span></td>
+              <td>
+                <button class="btn-action view">View</button>
+                <button class="btn-action edit">Update</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Add User Modal -->
+  <div class="modal-overlay" *ngIf="showAddUserModal" (click)="showAddUserModal = false">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Add New User</h3>
+        <button class="close-btn" (click)="showAddUserModal = false">
+          <span class="material-icons">close</span>
+        </button>
+      </div>
+      <form (ngSubmit)="addUser()" class="admin-form">
+        <input type="text" [(ngModel)]="newUser.name" name="name" placeholder="Full Name" required>
+        <input type="email" [(ngModel)]="newUser.email" name="email" placeholder="Email Address" required>
+        <input type="password" [(ngModel)]="newUser.password" name="password" placeholder="Password" required>
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" (click)="showAddUserModal = false">Cancel</button>
+          <button type="submit" class="btn-primary">Add User</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Provider Modal -->
+  <div class="modal-overlay" *ngIf="showAddProviderModal" (click)="showAddProviderModal = false">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Add New Provider</h3>
+        <button class="close-btn" (click)="showAddProviderModal = false">
+          <span class="material-icons">close</span>
+        </button>
+      </div>
+      <form (ngSubmit)="addProvider()" class="admin-form">
+        <div class="form-row">
+          <input type="text" [(ngModel)]="newProvider.name" name="name" placeholder="Provider Name" required>
+          <input type="email" [(ngModel)]="newProvider.email" name="email" placeholder="Email Address" required>
+        </div>
+        <input type="password" [(ngModel)]="newProvider.password" name="password" placeholder="Password" required>
+        <textarea [(ngModel)]="newProvider.address" name="address" placeholder="Business Address" rows="3" required></textarea>
+        <div class="form-row">
+          <select [(ngModel)]="newProvider.idProofType" name="idProofType" required>
+            <option value="aadhar">Aadhar Card</option>
+            <option value="pan">PAN Card</option>
+            <option value="voter">Voter ID</option>
+          </select>
+          <select [(ngModel)]="newProvider.status" name="status" required>
+            <option value="pending">Pending</option>
+            <option value="approved">Approved</option>
+            <option value="rejected">Rejected</option>
+          </select>
+        </div>
+        <input type="text" [(ngModel)]="newProvider.services" name="services" placeholder="Services (comma separated)" required>
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" (click)="showAddProviderModal = false">Cancel</button>
+          <button type="submit" class="btn-primary">Add Provider</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit User Modal -->
+  <div class="modal-overlay" *ngIf="editingUser" (click)="editingUser = null">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Edit User</h3>
+        <button class="close-btn" (click)="editingUser = null">
+          <span class="material-icons">close</span>
+        </button>
+      </div>
+      <form (ngSubmit)="saveUser()" class="admin-form">
+        <input type="text" [(ngModel)]="editingUser.name" name="name" placeholder="Full Name" required>
+        <input type="email" [(ngModel)]="editingUser.email" name="email" placeholder="Email Address" required>
+        <select [(ngModel)]="editingUser.status" name="status" required>
+          <option value="active">Active</option>
+          <option value="blocked">Blocked</option>
+        </select>
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" (click)="editingUser = null">Cancel</button>
+          <button type="submit" class="btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Provider Modal -->
+  <div class="modal-overlay" *ngIf="editingProvider" (click)="editingProvider = null">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Edit Provider</h3>
+        <button class="close-btn" (click)="editingProvider = null">
+          <span class="material-icons">close</span>
+        </button>
+      </div>
+      <form (ngSubmit)="saveProvider()" class="admin-form">
+        <div class="form-row">
+          <input type="text" [(ngModel)]="editingProvider.name" name="name" placeholder="Provider Name" required>
+          <input type="email" [(ngModel)]="editingProvider.email" name="email" placeholder="Email Address" required>
+        </div>
+        <textarea [(ngModel)]="editingProvider.address" name="address" placeholder="Business Address" rows="3" required></textarea>
+        <div class="form-row">
+          <select [(ngModel)]="editingProvider.idProofType" name="idProofType" required>
+            <option value="aadhar">Aadhar Card</option>
+            <option value="pan">PAN Card</option>
+            <option value="voter">Voter ID</option>
+          </select>
+          <select [(ngModel)]="editingProvider.status" name="status" required>
+            <option value="pending">Pending</option>
+            <option value="approved">Approved</option>
+            <option value="rejected">Rejected</option>
+          </select>
+        </div>
+        <input type="text" [(ngModel)]="editingProvider.services" name="services" placeholder="Services (comma separated)" required>
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" (click)="editingProvider = null">Cancel</button>
+          <button type="submit" class="btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Category Modal -->
+  <div class="modal-overlay" *ngIf="editingCategory" (click)="editingCategory = null">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Edit Category</h3>
+        <button class="close-btn" (click)="editingCategory = null">
+          <span class="material-icons">close</span>
+        </button>
+      </div>
+      <form (ngSubmit)="saveCategory()" class="admin-form">
+        <div class="form-row">
+          <input type="text" [(ngModel)]="editingCategory.name" name="name" placeholder="Category Name" required>
+          <input type="text" [(ngModel)]="editingCategory.icon" name="icon" placeholder="Material Icon Name" required>
+        </div>
+        <textarea [(ngModel)]="editingCategory.description" name="description" placeholder="Category Description" required></textarea>
+        <select [(ngModel)]="editingCategory.isActive" name="isActive" required>
+          <option [value]="true">Active</option>
+          <option [value]="false">Inactive</option>
+        </select>
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" (click)="editingCategory = null">Cancel</button>
+          <button type="submit" class="btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Service Modal -->
+  <div class="modal-overlay" *ngIf="editingService" (click)="editingService = null">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Edit Service</h3>
+        <button class="close-btn" (click)="editingService = null">
+          <span class="material-icons">close</span>
+        </button>
+      </div>
+      <form (ngSubmit)="saveService()" class="admin-form">
+        <div class="form-row">
+          <input type="text" [(ngModel)]="editingService.name" name="name" placeholder="Service Name" required>
+          <select [(ngModel)]="editingService.categoryId" name="categoryId" required>
+            <option value="">Select Category</option>
+            <option *ngFor="let category of categories" [value]="category.id">{{ category.name }}</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <input type="number" [(ngModel)]="editingService.basePrice" name="basePrice" placeholder="Base Price" required>
+          <input type="text" [(ngModel)]="editingService.duration" name="duration" placeholder="Duration" required>
+        </div>
+        <textarea [(ngModel)]="editingService.description" name="description" placeholder="Service Description" required></textarea>
+        <select [(ngModel)]="editingService.isActive" name="isActive" required>
+          <option [value]="true">Active</option>
+          <option [value]="false">Inactive</option>
+        </select>
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" (click)="editingService = null">Cancel</button>
+          <button type="submit" class="btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</div>

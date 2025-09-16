@@ -1,0 +1,138 @@
+<div class="all-providers-page">
+  <!-- Hero Section -->
+  <div class="providers-hero">
+    <div class="hero-content">
+      <h1>Trusted Service Providers</h1>
+      <p>Connect with verified and experienced service providers in your area. All our professionals are background-checked and rated by real customers.</p>
+      
+      <div class="hero-badges">
+        <div class="badge-item">
+          <span class="material-icons">verified_user</span>
+          <span>Verified Professionals</span>
+        </div>
+        <div class="badge-item">
+          <span class="material-icons">star</span>
+          <span>Top Rated Services</span>
+        </div>
+        <div class="badge-item">
+          <span class="material-icons">support_agent</span>
+          <span>24/7 Support</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="providers-content">
+    <div class="container">
+      <div class="section-header">
+        <h2>Browse All Providers</h2>
+        <p>Choose from our network of skilled professionals. Each provider offers multiple services and has been thoroughly vetted for quality and reliability.</p>
+        
+        <!-- Search Bar -->
+        <div class="search-section">
+          <div class="search-box">
+            <span class="material-icons">search</span>
+            <input 
+              type="text" 
+              placeholder="Search providers..."
+              [(ngModel)]="searchQuery"
+              (input)="onSearch()">
+          </div>
+        </div>
+      </div>
+      
+      <div class="providers-grid">
+        <div class="provider-card" *ngFor="let provider of filteredProviders" (click)="onProviderClick(provider)">
+          <div class="provider-header">
+            <div class="provider-avatar">
+              {{ provider.name.charAt(0) }}
+            </div>
+            <div class="provider-basic-info">
+              <h3>{{ provider.name }}</h3>
+              <div class="provider-rating">
+                <span class="material-icons">star</span>
+                <span>{{ provider.rating }} Rating</span>
+              </div>
+              <div class="provider-location">
+                <span class="material-icons">location_on</span>
+                <span>{{ provider.location }}</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="provider-contact">
+            <div class="contact-item">
+              <span class="material-icons">email</span>
+              <span>{{ provider.email }}</span>
+            </div>
+            <div class="contact-item">
+              <span class="material-icons">home</span>
+              <span>{{ provider.address }}</span>
+            </div>
+          </div>
+          
+          <div class="services-info">
+            <div class="services-count">
+              <span class="material-icons">build</span>
+              <span>{{ provider.services.length }} Services Available</span>
+            </div>
+            <span class="material-icons arrow-icon">arrow_forward</span>
+          </div>
+          
+          <div class="provider-footer">
+            <button class="view-services-btn">
+              <span class="material-icons">visibility</span>
+              View Services
+            </button>
+            <button class="contact-provider-btn">
+              <span class="material-icons">phone</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust Section -->
+      <div class="trust-section">
+        <div class="section-header">
+          <h2>Why Our Providers Are Trusted</h2>
+          <p>We maintain the highest standards for all service providers on our platform</p>
+        </div>
+        
+        <div class="trust-grid">
+          <div class="trust-item">
+            <div class="trust-icon">
+              <span class="material-icons">security</span>
+            </div>
+            <h4>Background Verified</h4>
+            <p>All providers undergo thorough background checks and identity verification</p>
+          </div>
+          
+          <div class="trust-item">
+            <div class="trust-icon">
+              <span class="material-icons">school</span>
+            </div>
+            <h4>Skilled & Trained</h4>
+            <p>Our providers are experienced professionals with proven track records</p>
+          </div>
+          
+          <div class="trust-item">
+            <div class="trust-icon">
+              <span class="material-icons">reviews</span>
+            </div>
+            <h4>Customer Rated</h4>
+            <p>Real reviews and ratings from verified customers help you choose the best</p>
+          </div>
+          
+          <div class="trust-item">
+            <div class="trust-icon">
+              <span class="material-icons">shield</span>
+            </div>
+            <h4>Insured Services</h4>
+            <p>All services are covered under our protection policy for your peace of mind</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

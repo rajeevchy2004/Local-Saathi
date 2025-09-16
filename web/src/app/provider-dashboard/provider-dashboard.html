@@ -1,0 +1,128 @@
+<div class="dashboard-container">
+  <!-- Provider Profile Header -->
+  <div class="profile-header">
+    <div class="profile-card">
+      <div class="profile-avatar">
+        <span class="material-icons">business</span>
+      </div>
+      <div class="profile-info">
+        <h1>{{ currentUser?.name }}</h1>
+        <p class="provider-type">Service Provider</p>
+        <p class="provider-email">{{ currentUser?.email }}</p>
+        <div class="status-container">
+          <span class="status-badge" [class]="'status-' + currentUser?.status">
+            {{ currentUser?.status }}
+          </span>
+        </div>
+      </div>
+      <div class="profile-stats">
+        <div class="stat">
+          <span class="stat-number">{{ services.length }}</span>
+          <span class="stat-label">Services</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">4.8</span>
+          <span class="stat-label">Rating</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard Content -->
+  <div class="dashboard-content">
+    <!-- Services Section -->
+    <div class="section">
+      <div class="section-header">
+        <h2>My Services</h2>
+        <button class="btn-primary" (click)="showAddService = true">
+          <span class="material-icons">add</span>
+          Add Service
+        </button>
+      </div>
+
+      <!-- Add Service Modal -->
+      <div class="modal-overlay" *ngIf="showAddService" (click)="showAddService = false">
+        <div class="modal" (click)="$event.stopPropagation()">
+          <div class="modal-header">
+            <h3>Add New Service</h3>
+            <button class="close-btn" (click)="showAddService = false">
+              <span class="material-icons">close</span>
+            </button>
+          </div>
+          <form (ngSubmit)="addService()" class="service-form">
+            <div class="form-group">
+              <label>Service Name</label>
+              <input type="text" [(ngModel)]="newService.name" name="name" required>
+            </div>
+            <div class="form-group">
+              <label>Description</label>
+              <textarea [(ngModel)]="newService.description" name="description" rows="3" required></textarea>
+            </div>
+            <div class="form-group">
+              <label>Category</label>
+              <select [(ngModel)]="newService.categoryId" name="categoryId" required>
+                <option value="">Select Category</option>
+                <option *ngFor="let category of categories" [value]="category.id">
+                  {{ category.name }}
+                </option>
+              </select>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Price (₹)</label>
+                <input type="number" [(ngModel)]="newService.price" name="price" min="0" required>
+              </div>
+              <div class="form-group">
+                <label>Duration</label>
+                <input type="text" [(ngModel)]="newService.duration" name="duration" placeholder="e.g. 1-2 hours" required>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn-secondary" (click)="showAddService = false">Cancel</button>
+              <button type="submit" class="btn-primary" [disabled]="isLoading">
+                <span *ngIf="!isLoading">Add Service</span>
+                <span *ngIf="isLoading" class="loading-spinner"></span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Services Grid -->
+      <div class="services-grid" *ngIf="services.length > 0">
+        <div class="service-card" *ngFor="let service of services">
+          <div class="service-header">
+            <h3>{{ service.name }}</h3>
+            <span class="service-price">₹{{ service.price }}</span>
+          </div>
+          <p class="service-description">{{ service.description }}</p>
+          <div class="service-meta">
+            <span class="category-tag">{{ getCategoryName(service.categoryId) }}</span>
+            <span class="duration">{{ service.duration }}</span>
+          </div>
+          <div class="service-actions">
+            <button class="btn-edit">
+              <span class="material-icons">edit</span>
+              Edit
+            </button>
+            <button class="btn-delete">
+              <span class="material-icons">delete</span>
+              Delete
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state" *ngIf="services.length === 0">
+        <span class="material-icons">work_outline</span>
+        <h3>No Services Added Yet</h3>
+        <p>Start by adding your first service to attract customers</p>
+        <button class="btn-primary" (click)="showAddService = true">
+          <span class="material-icons">add</span>
+          Add Your First Service
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,139 @@
+<div class="signup-container">
+  <div class="signup-card">
+    <div class="signup-header">
+      <h2>Create Account</h2>
+      <p>Join Local Saathi to access all services</p>
+    </div>
+
+    <!-- Error Message -->
+    <div class="error-message" *ngIf="errorMessage">
+      <span class="material-icons">error</span>
+      <span>{{ errorMessage }}</span>
+    </div>
+
+    <!-- Signup Type Dropdown -->
+    <div class="signup-type-selector">
+      <div class="dropdown">
+        <button type="button" class="dropdown-btn" (click)="toggleDropdown()">
+          <span>{{ signupType === 'user' ? 'Signup as User' : 'Signup as Provider' }}</span>
+          <span class="material-icons">{{ showDropdown ? 'expand_less' : 'expand_more' }}</span>
+        </button>
+        <div class="dropdown-menu" [class.show]="showDropdown">
+          <div class="dropdown-item" (click)="selectSignupType('user')">
+            <span class="material-icons">person</span>
+            <span>Signup as User</span>
+          </div>
+          <div class="dropdown-item" (click)="selectSignupType('provider')">
+            <span class="material-icons">business</span>
+            <span>Signup as Provider</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- User Signup Form -->
+    <form class="signup-form" *ngIf="signupType === 'user'" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" [(ngModel)]="userForm.name" name="name" placeholder="Enter your full name" required>
+      </div>
+      
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" [(ngModel)]="userForm.email" name="email" placeholder="Enter your email" required>
+      </div>
+      
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" [(ngModel)]="userForm.password" name="password" placeholder="Create a password (min. 6 characters)" required minlength="6">
+      </div>
+      
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <input type="password" [(ngModel)]="userForm.confirmPassword" name="confirmPassword" placeholder="Confirm your password" required>
+      </div>
+      
+      <button type="submit" class="btn-signup" [disabled]="isLoading">
+        <span *ngIf="!isLoading">Create Account</span>
+        <span *ngIf="isLoading" class="loading-spinner"></span>
+      </button>
+    </form>
+
+    <!-- Provider Signup Form -->
+    <form class="signup-form" *ngIf="signupType === 'provider'" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" [(ngModel)]="providerForm.name" name="providerName" placeholder="Enter your full name" required>
+      </div>
+      
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" [(ngModel)]="providerForm.email" name="providerEmail" placeholder="Enter your email" required>
+      </div>
+      
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" [(ngModel)]="providerForm.password" name="providerPassword" placeholder="Create a password (min. 6 characters)" required minlength="6">
+      </div>
+      
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <input type="password" [(ngModel)]="providerForm.confirmPassword" name="providerConfirmPassword" placeholder="Confirm your password" required>
+      </div>
+      
+      <div class="form-group">
+        <label>Address</label>
+        <textarea [(ngModel)]="providerForm.address" name="address" placeholder="Enter your complete address" required rows="3"></textarea>
+      </div>
+      
+      <!-- Services Selection -->
+      <div class="form-group">
+        <label>Services (Select at least one)</label>
+        <div class="services-grid">
+          <div *ngFor="let service of availableServices" class="service-checkbox">
+            <input 
+              type="checkbox" 
+              [id]="'service-' + service.id" 
+              (change)="onServiceChange(service.id, $event)">
+            <label [for]="'service-' + service.id">
+              <span class="service-name">{{ service.name }}</span>
+              <span class="service-category">{{ service.category }}</span>
+            </label>
+          </div>
+        </div>
+      </div>
+      
+      <!-- ID Proof Selection -->
+      <div class="form-group">
+        <label>ID Proof Type</label>
+        <select [(ngModel)]="providerForm.idProofType" name="idProofType" required>
+          <option value="">Select ID Proof</option>
+          <option *ngFor="let idType of idProofTypes" [value]="idType.value">
+            {{ idType.label }}
+          </option>
+        </select>
+      </div>
+      
+      <!-- Document Upload -->
+      <div class="form-group" *ngIf="providerForm.idProofType">
+        <label>Upload {{ providerForm.idProofType === 'aadhar' ? 'Aadhar Card' : providerForm.idProofType === 'pan' ? 'PAN Card' : 'Voter ID Card' }}</label>
+        <div class="file-upload">
+          <input type="file" (change)="onFileSelect($event)" accept=".jpg,.jpeg,.png,.pdf" required>
+          <div class="file-upload-text">
+            <span class="material-icons">cloud_upload</span>
+            <span>{{ providerForm.idProofFile ? providerForm.idProofFile.name : 'Choose file to upload' }}</span>
+          </div>
+        </div>
+      </div>
+      
+      <button type="submit" class="btn-signup" [disabled]="isLoading">
+        <span *ngIf="!isLoading">Create Provider Account</span>
+        <span *ngIf="isLoading" class="loading-spinner"></span>
+      </button>
+    </form>
+
+    <div class="signup-footer">
+      <p>Already have an account? <a routerLink="/login">Login</a></p>
+    </div>
+  </div>
+</div>

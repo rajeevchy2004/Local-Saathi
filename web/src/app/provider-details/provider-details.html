@@ -1,0 +1,106 @@
+<div class="provider-details-page">
+  <div class="container">
+    <div class="header">
+      <button class="back-btn" (click)="goBack()">
+        <span class="material-icons">arrow_back</span>
+        Back to Providers
+      </button>
+    </div>
+
+    <div *ngIf="provider" class="provider-profile">
+      <!-- Provider Info Card -->
+      <div class="provider-info-card">
+        <div class="provider-header">
+          <div class="provider-avatar">
+            {{ provider.name.charAt(0) }}
+          </div>
+          <div class="provider-basic-info">
+            <h1>{{ provider.name }}</h1>
+            <div class="provider-rating">
+              <span class="material-icons">star</span>
+              <span>{{ provider.rating }} Rating</span>
+            </div>
+            <div class="provider-location">
+              <span class="material-icons">location_on</span>
+              <span>{{ provider.location }}</span>
+            </div>
+          </div>
+          <div class="provider-actions">
+            <button class="contact-btn" (click)="onContactProvider()">
+              <span class="material-icons">phone</span>
+              Contact
+            </button>
+          </div>
+        </div>
+
+        <div class="provider-contact-details">
+          <div class="contact-detail">
+            <span class="material-icons">email</span>
+            <div class="detail-info">
+              <span class="label">Email</span>
+              <span class="value">{{ provider.email }}</span>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <span class="material-icons">home</span>
+            <div class="detail-info">
+              <span class="label">Address</span>
+              <span class="value">{{ provider.address }}</span>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <span class="material-icons">description</span>
+            <div class="detail-info">
+              <span class="label">About</span>
+              <span class="value">{{ provider.description }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Services Section -->
+      <div class="services-section">
+        <div class="section-header">
+          <h2>Services Provided</h2>
+          <p>{{ providerServices.length }} service(s) available</p>
+        </div>
+
+        <div class="services-grid">
+          <div *ngFor="let service of providerServices" class="service-card">
+            <div class="service-header">
+              <div class="service-icon">
+                <span class="material-icons">{{ service.categoryIcon }}</span>
+              </div>
+              <div class="category-badge">
+                {{ service.categoryName }}
+              </div>
+            </div>
+
+            <div class="service-content">
+              <h3>{{ service.name }}</h3>
+              <p class="service-description">{{ service.description }}</p>
+              
+              <div class="service-price">
+                <span class="material-icons">payments</span>
+                <span>{{ service.price }}</span>
+              </div>
+            </div>
+
+            <div class="service-footer">
+              <button class="book-service-btn" (click)="onBookService(service)">
+                <span class="material-icons">calendar_today</span>
+                Book Now
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="!provider" class="loading-state">
+      <span class="material-icons">person_search</span>
+      <h3>Loading provider details...</h3>
+    </div>
+  </div>
+</div>

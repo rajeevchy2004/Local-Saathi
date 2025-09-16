@@ -1,0 +1,33 @@
+import { Routes } from '@angular/router';
+import { Login } from './auth/login';
+import { Signup } from './auth/signup';
+import { Home } from './home/home';
+import { Categories } from './categories/categories';
+import { Services } from './services/services';
+import { Providers } from './providers/providers';
+import { AllServices } from './all-services/all-services';
+import { AllProviders } from './all-providers/all-providers';
+import { ProviderDetails } from './provider-details/provider-details';
+import { Contact } from './contact/contact';
+import { BestOffers } from './best-offers/best-offers';
+import { ProviderDashboard } from './provider-dashboard/provider-dashboard';
+import { Profile } from './profile/profile';
+import { Admin } from './admin/admin';
+
+export const routes: Routes = [
+  { path: '', component: Home },
+  { path: 'home', component: Home },
+  { path: 'categories', component: Categories },
+  { path: 'services/:categoryId', component: Services },
+  { path: 'providers/:categoryId/:serviceId', component: Providers },
+  { path: 'all-services', component: AllServices },
+  { path: 'all-providers', component: AllProviders },
+  { path: 'provider-details/:providerId', component: ProviderDetails },
+  { path: 'best-offers', component: BestOffers },
+  { path: 'contact', component: Contact },
+  { path: 'login', component: Login },
+  { path: 'signup', component: Signup },
+  { path: 'provider/dashboard', component: ProviderDashboard },
+  { path: 'profile', component: Profile },
+  { path: 'admin', component: Admin }
+];

@@ -1,0 +1,122 @@
+<div class="categories-page">
+  <!-- Hero Section -->
+  <div class="categories-hero">
+    <div class="hero-content">
+      <h1>Service Categories</h1>
+      <p>Discover all available services in your area. From home maintenance to personal care, we've got you covered with trusted local professionals.</p>
+      
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number">25+</span>
+          <span class="stat-label">Categories</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">100+</span>
+          <span class="stat-label">Services</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">500+</span>
+          <span class="stat-label">Providers</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="categories-content">
+    <div class="container">
+      <div class="section-header">
+        <h2>Browse All Categories</h2>
+        <p>Choose from our wide range of service categories. Each category contains multiple services with verified providers ready to help you.</p>
+        
+        <!-- Search Bar -->
+        <div class="search-section">
+          <div class="search-box">
+            <span class="material-icons">search</span>
+            <input 
+              type="text" 
+              placeholder="Search categories..."
+              [(ngModel)]="searchQuery"
+              (input)="onSearch()">
+          </div>
+        </div>
+      </div>
+      
+      <div class="cat-grid">
+        <a class="cat-card" *ngFor="let category of filteredCategories" (click)="onCategoryClick(category.id)">
+          <div class="icon-wrap">
+            <span class="material-icons">{{ category.icon }}</span>
+          </div>
+          <div class="cat-info">
+            <div class="cat-name">{{ category.name }}</div>
+            <div class="cat-description">Professional {{ category.name.toLowerCase() }} services at your doorstep</div>
+            <div class="cat-stats">
+              <span class="services-count">{{ category.services.length }} services available</span>
+              <span class="material-icons arrow-icon">arrow_forward</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Features Section -->
+      <div class="features-section">
+        <div class="section-header">
+          <h2>Why Choose Local Saathi?</h2>
+          <p>We make it easy to find and book trusted local service providers</p>
+        </div>
+        
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <span class="material-icons">verified_user</span>
+            </div>
+            <h3>Verified Providers</h3>
+            <p>All our service providers are thoroughly verified and background checked for your safety and peace of mind.</p>
+          </div>
+          
+          <div class="feature-card">
+            <div class="feature-icon">
+              <span class="material-icons">price_check</span>
+            </div>
+            <h3>Transparent Pricing</h3>
+            <p>No hidden costs or surprise charges. See upfront pricing and compare rates from different providers.</p>
+          </div>
+          
+          <div class="feature-card">
+            <div class="feature-icon">
+              <span class="material-icons">schedule</span>
+            </div>
+            <h3>Quick Booking</h3>
+            <p>Book services instantly with just a few clicks. Same-day and emergency services available.</p>
+          </div>
+          
+          <div class="feature-card">
+            <div class="feature-icon">
+              <span class="material-icons">support_agent</span>
+            </div>
+            <h3>24/7 Support</h3>
+            <p>Our customer support team is available round the clock to help you with any queries or issues.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA Section -->
+      <div class="cta-section">
+        <div class="cta-content">
+          <h2>Ready to Get Started?</h2>
+          <p>Join thousands of satisfied customers who trust Local Saathi for their service needs</p>
+          <div class="cta-buttons">
+            <a routerLink="/all-services" class="cta-btn">
+              <span class="material-icons">search</span>
+              Browse All Services
+            </a>
+            <a routerLink="/contact" class="cta-btn secondary">
+              <span class="material-icons">help</span>
+              Need Help?
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

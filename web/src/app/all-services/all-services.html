@@ -1,0 +1,176 @@
+<div class="all-services-page">
+  <!-- Hero Section -->
+  <div class="services-hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>All Services</h1>
+        <p>Discover all available services in your area - from home repairs to personal care</p>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-number">{{ allServices.length }}+</span>
+            <span class="stat-label">Services</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">{{ categories.length }}</span>
+            <span class="stat-label">Categories</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">100+</span>
+            <span class="stat-label">Providers</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Search & Filter Section -->
+    <div class="search-filter-section">
+      <div class="search-box">
+        <span class="material-icons">search</span>
+        <input 
+          type="text" 
+          placeholder="Search services..."
+          [(ngModel)]="searchQuery"
+          (input)="onSearch()">
+      </div>
+      
+      <div class="filter-section">
+        <div class="filter-tabs">
+          <button 
+            class="filter-tab"
+            [class.active]="selectedCategory === 'all'"
+            (click)="filterByCategory('all')">
+            <span class="material-icons">apps</span>
+            All Services
+          </button>
+          <button 
+            *ngFor="let category of categories"
+            class="filter-tab"
+            [class.active]="selectedCategory === category.id"
+            (click)="filterByCategory(category.id)">
+            <span class="material-icons">{{ category.icon }}</span>
+            {{ category.name }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Services Stats -->
+    <div class="services-stats">
+      <div class="stats-card">
+        <span class="material-icons">visibility</span>
+        <div class="stats-info">
+          <span class="stats-number">{{ filteredServices.length }}</span>
+          <span class="stats-label">Services Found</span>
+        </div>
+      </div>
+      <div class="stats-card" *ngIf="selectedCategory !== 'all'">
+        <span class="material-icons">category</span>
+        <div class="stats-info">
+          <span class="stats-number">{{ getCategoryName() }}</span>
+          <span class="stats-label">Category</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Services Grid -->
+    <div class="services-grid">
+      <div 
+        *ngFor="let service of filteredServices" 
+        class="service-card"
+        (click)="onServiceClick(service)">
+        
+        <div class="service-image">
+          <div class="service-icon">
+            <span class="material-icons">{{ service.categoryIcon }}</span>
+          </div>
+          <div class="category-badge">
+            {{ service.categoryName }}
+          </div>
+        </div>
+        
+        <div class="service-content">
+          <h3>{{ service.name }}</h3>
+          <p class="service-desc">{{ service.description }}</p>
+          
+          <div class="service-details">
+            <div class="price-range">
+              <span class="material-icons">payments</span>
+              <span>{{ service.price }}</span>
+            </div>
+            
+            <div class="providers-count">
+              <span class="material-icons">people</span>
+              <span>{{ service.providers.length }} provider(s)</span>
+            </div>
+            
+            <div class="rating-display" *ngIf="service.providers.length > 0">
+              <span class="material-icons">star</span>
+              <span>{{ getAverageRating(service.providers) }} rating</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="service-footer">
+          <div class="provider-previews">
+            <div class="provider-avatar" *ngFor="let provider of service.providers.slice(0, 3)">
+              {{ provider.name.charAt(0) }}
+            </div>
+            <span class="more-providers" *ngIf="service.providers.length > 3">
+              +{{ service.providers.length - 3 }}
+            </span>
+          </div>
+          <button class="book-service-btn">
+            <span class="material-icons">calendar_today</span>
+            Book Now
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Popular Services Section -->
+    <div class="popular-services" *ngIf="selectedCategory === 'all'">
+      <h2>Most Popular Services</h2>
+      <div class="popular-grid">
+        <div *ngFor="let service of getPopularServices()" class="popular-card" (click)="onServiceClick(service)">
+          <div class="popular-icon">
+            <span class="material-icons">{{ service.categoryIcon }}</span>
+          </div>
+          <h4>{{ service.name }}</h4>
+          <p>{{ service.providers.length }} providers</p>
+          <div class="popular-rating">
+            <span class="material-icons">star</span>
+            {{ getAverageRating(service.providers) }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Categories Overview -->
+    <div class="categories-overview" *ngIf="selectedCategory === 'all'">
+      <h2>Browse by Category</h2>
+      <div class="category-cards">
+        <div *ngFor="let category of categories" class="category-overview-card" (click)="filterByCategory(category.id)">
+          <div class="category-icon">
+            <span class="material-icons">{{ category.icon }}</span>
+          </div>
+          <h3>{{ category.name }}</h3>
+          <p>{{ category.services.length }} services available</p>
+          <div class="category-arrow">
+            <span class="material-icons">arrow_forward</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Empty State -->
+    <div *ngIf="filteredServices.length === 0" class="empty-state">
+      <span class="material-icons">search_off</span>
+      <h3>No services found</h3>
+      <p *ngIf="searchQuery">No services match "{{ searchQuery }}". Try a different search term.</p>
+      <p *ngIf="!searchQuery">Try selecting a different category or check back later.</p>
+      <button class="reset-btn" (click)="resetFilters()">Reset Filters</button>
+    </div>
+  </div>
+</div>

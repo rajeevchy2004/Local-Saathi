@@ -1,0 +1,99 @@
+<header class="header">
+  <!-- Logo + Brand -->
+  <div class="logo">
+    <a routerLink="/">
+      <img src="saathi.png" alt="Local Saathi" class="logo-img">
+      <span class="brand-name">Local Saathi</span>
+    </a>
+  </div>
+
+  <!-- Navigation Menu -->
+  <nav class="main-menu">
+    <ul>
+      <li><a routerLink="/" routerLinkActive="active">Home</a></li>
+      <li><a routerLink="/categories" routerLinkActive="active">Categories</a></li>
+      <li><a routerLink="/all-providers" routerLinkActive="active">Providers</a></li>
+      <li><a routerLink="/all-services" routerLinkActive="active">Services</a></li>
+      <li><a routerLink="/best-offers" routerLinkActive="active">Best Offers</a></li>
+      <li><a routerLink="/contact" routerLinkActive="active">Contact Us</a></li>
+    </ul>
+  </nav>
+
+  <!-- Right side icons -->
+  <div class="header-right">
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" (click)="toggleTheme()" [title]="isDarkTheme ? 'Switch to Light Mode' : 'Switch to Dark Mode'">
+      <span class="material-icons">{{ isDarkTheme ? 'light_mode' : 'dark_mode' }}</span>
+    </button>
+
+    <!-- Cart Icon -->
+    <div class="cart-icon">
+      <a routerLink="/cart">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        <span class="cart-count">0</span>
+      </a>
+    </div>
+
+    <!-- Login/Signup or User Menu -->
+    <div class="auth-section">
+      <ng-container *ngIf="!isLoggedIn; else userMenu">
+        <button class="btn-login" routerLink="/login">Login</button>
+      </ng-container>
+      <ng-template #userMenu>
+        <div class="user-menu-container">
+          <button class="user-avatar" (click)="toggleUserMenu()">
+            <span class="material-icons">{{ currentUser?.type === 'provider' ? 'business' : 'person' }}</span>
+            <span class="user-name">{{ currentUser?.name }}</span>
+            <span class="material-icons dropdown-arrow" [class.rotated]="showUserMenu">expand_more</span>
+          </button>
+          
+          <div class="user-dropdown" [class.show]="showUserMenu" (click)="closeUserMenu()">
+            <div class="user-info">
+              <div class="avatar-large">
+                <span class="material-icons">{{ currentUser?.type === 'provider' ? 'business' : 'person' }}</span>
+              </div>
+              <div class="user-details">
+                <h4>{{ currentUser?.name }}</h4>
+                <p>{{ currentUser?.email }}</p>
+                <span class="user-type">{{ currentUser?.type === 'provider' ? 'Service Provider' : 'Customer' }}</span>
+                <span class="status-badge" *ngIf="currentUser?.type === 'provider'" [class]="'status-' + currentUser?.status">
+                  {{ currentUser?.status }}
+                </span>
+              </div>
+            </div>
+            
+            <div class="menu-divider"></div>
+            
+            <div class="menu-items">
+              <a class="menu-item" *ngIf="currentUser?.type === 'provider'" routerLink="/provider/dashboard">
+                <span class="material-icons">dashboard</span>
+                <span>Dashboard</span>
+              </a>
+              <a class="menu-item" *ngIf="currentUser?.type === 'user'" routerLink="/user/bookings">
+                <span class="material-icons">bookmark</span>
+                <span>My Bookings</span>
+              </a>
+              <a class="menu-item" routerLink="/profile">
+                <span class="material-icons">account_circle</span>
+                <span>Profile Settings</span>
+              </a>
+              <a class="menu-item" routerLink="/notifications">
+                <span class="material-icons">notifications</span>
+                <span>Notifications</span>
+              </a>
+              <div class="menu-divider"></div>
+              <button class="menu-item logout-item" (click)="logout()">
+                <span class="material-icons">logout</span>
+                <span>Logout</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</header>

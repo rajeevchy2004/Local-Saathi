@@ -1,0 +1,114 @@
+/* Global styles */
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+
+html, body { height: 100%; }
+body { 
+  margin: 0; 
+  font-family: 'Poppins', 'Roboto', "Helvetica Neue", sans-serif;
+  transition: all 0.3s ease;
+}
+
+/* Light Theme (Default) */
+body {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --text-muted: #999999;
+  --border-color: #e9ecef;
+  --shadow: rgba(0, 0, 0, 0.1);
+  --card-bg: #ffffff;
+  --header-bg: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+}
+
+/* Dark Theme */
+body.dark-theme {
+  --bg-primary: #1a1a1a;
+  --bg-secondary: #2d2d2d;
+  --bg-gradient: linear-gradient(135deg, #2d1b69 0%, #11998e 100%);
+  --text-primary: #ffffff;
+  --text-secondary: #cccccc;
+  --text-muted: #888888;
+  --border-color: #404040;
+  --shadow: rgba(0, 0, 0, 0.3);
+  --card-bg: #2d2d2d;
+  --header-bg: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+}
+
+body.dark-theme {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* Global Dark Theme Overrides */
+body.dark-theme .header {
+  background: var(--header-bg) !important;
+}
+
+body.dark-theme .hero {
+  background: var(--bg-gradient) !important;
+}
+
+body.dark-theme .section {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+body.dark-theme .cat-card {
+  background: var(--card-bg) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
+}
+
+body.dark-theme .svc-card {
+  background: var(--card-bg) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
+}
+
+body.dark-theme .step {
+  background: var(--card-bg) !important;
+  color: var(--text-primary) !important;
+}
+
+body.dark-theme .testi {
+  background: var(--card-bg) !important;
+  color: var(--text-primary) !important;
+}
+
+body.dark-theme details {
+  background: var(--card-bg) !important;
+  color: var(--text-primary) !important;
+}
+
+body.dark-theme .profile-card {
+  background: rgba(45, 45, 45, 0.95) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
+}
+
+body.dark-theme .search-bar {
+  background: var(--card-bg) !important;
+}
+
+body.dark-theme .search-bar input {
+  background: transparent !important;
+  color: var(--text-primary) !important;
+}
+
+body.dark-theme .search-bar input::placeholder {
+  color: var(--text-muted) !important;
+}
+
+body.dark-theme .hiw {
+  background: var(--bg-secondary) !important;
+}
+
+body.dark-theme .faq {
+  background: var(--bg-secondary) !important;
+}
+
+body.dark-theme .strip {
+  background: linear-gradient(135deg, #2d1b69, #11998e) !important;
+}

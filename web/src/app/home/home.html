@@ -1,0 +1,184 @@
+<!-- Hero: search + banner with image slider -->
+<section class="hero">
+  <div class="slider-container">
+    <div class="slider">
+      <div *ngFor="let image of sliderImages; let i = index" 
+           class="slide" 
+           [class.active]="i === currentSlideIndex"
+           [style.background-image]="'url(' + image + ')'">
+      </div>
+    </div>
+    <div class="slider-overlay"></div>
+    
+    <div class="hero-inner">
+      <div class="tag">Find trusted local pros—fast & cheap</div>
+      <h1 class="title">
+        Local <span class="saathi">Saathi</span> — aapke sheher ka services hub
+      </h1>
+      <p class="subtitle">
+        Salon, Plumber, Electrician, Tutor, Cleaning aur bahut kuch. Bas search karo, compare karo, aur book karo.
+      </p>
+
+      <div class="search-bar">
+        <input [(ngModel)]="q" type="text" placeholder="Search services e.g. plumber, salon, AC repair" />
+        <div class="location-input">
+          <input [(ngModel)]="loc" type="text" placeholder="Enter location (auto-detect soon)" />
+          <button class="location-btn" (click)="detectLocation()" title="Detect current location">
+            <span class="material-icons">my_location</span>
+          </button>
+        </div>
+        <button (click)="search()" aria-label="Search services">Search</button>
+      </div>
+
+      <div class="quick-pills">
+        <button class="pill-btn" routerLink="/categories">
+          <span class="material-icons">category</span>
+          Explore Categories
+        </button>
+        <button class="pill-btn" routerLink="/all-providers">
+          <span class="material-icons">people</span>
+          Top Providers
+        </button>
+        <button class="pill-btn" routerLink="/best-offers">
+          <span class="material-icons">local_offer</span>
+          Best Offers
+        </button>
+      </div>
+    </div>
+    
+    <!-- Slider indicators -->
+    <div class="slider-indicators">
+      <span *ngFor="let image of sliderImages; let i = index" 
+            [class.active]="i === currentSlideIndex"
+            (click)="goToSlide(i)"></span>
+    </div>
+  </div>
+</section>
+
+<!-- Categories grid -->
+<section class="section">
+  <div class="section-head">
+    <h2>Popular Categories</h2>
+    <a routerLink="/categories" class="view-all">View all</a>
+  </div>
+  <div class="cat-grid">
+    <a class="cat-card" *ngFor="let c of categories" [routerLink]="['/services', c.key]">
+      <div class="icon-wrap">
+        <span class="material-icons">{{ c.icon }}</span>
+      </div>
+      <div class="cat-name">{{ c.name }}</div>
+    </a>
+  </div>
+</section>
+
+<!-- Featured services/providers -->
+<section class="section">
+  <div class="section-head">
+    <h2>Featured Near You</h2>
+    <span class="muted">Verified partners · Transparent pricing</span>
+  </div>
+
+  <div class="card-grid">
+    <a class="svc-card" *ngFor="let s of featured" [routerLink]="['/services', s.id]">
+      <div class="thumb">
+        <img [src]="s.image" [alt]="s.title" />
+      </div>
+      <div class="svc-body">
+        <div class="svc-top">
+          <h3>{{ s.title }}</h3>
+          <div class="badge">{{ s.category }}</div>
+        </div>
+        <div class="svc-meta">
+          <span class="price">from ₹{{ s.priceFrom }}</span>
+          <span class="dot">•</span>
+          <span class="eta">{{ s.eta }}</span>
+        </div>
+        <div class="svc-bottom">
+          <span class="rating">★ {{ s.rating }}</span>
+          <span class="reviews">({{ s.reviews }} reviews)</span>
+          <span class="location">· {{ s.location }}</span>
+        </div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="section hiw">
+  <div class="section-head"><h2>How Local Saathi Works</h2></div>
+  <div class="steps">
+    <div class="step">
+      <div class="num">1</div>
+      <h4>Search</h4>
+      <p>Apni service & location daaliye ya GPS se auto-detect.</p>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <h4>Compare</h4>
+      <p>Provider profile, rating, price aur availability compare kijiye.</p>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <h4>Book</h4>
+      <p>Instant booking with secure confirmation. Platform fee sirf ₹10.</p>
+    </div>
+    <div class="step">
+      <div class="num">4</div>
+      <h4>Relax</h4>
+      <p>Saathi aayega time par. Payment cash/UPI—jaise aap chaho.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing strip -->
+<section class="strip">
+  <div class="strip-inner">
+    <strong>Transparent Pricing:</strong> Every booking includes a small platform charge of
+    <span class="fee">₹10</span> to keep the lights on 🔥
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section">
+  <div class="section-head"><h2>Users love Local Saathi</h2></div>
+  <div class="testi-grid">
+    <div class="testi">
+      <p>“30 minute me electrician mil gaya. Price clear, service solid.”</p>
+      <div class="who">— Riya, Patna</div>
+    </div>
+    <div class="testi">
+      <p>“Deep cleaning booking bahut easy thi. Ratings ka fayda hua.”</p>
+      <div class="who">— Ahmed, Varanasi</div>
+    </div>
+    <div class="testi">
+      <p>“Tutor ke options compare kiye aur same day first class ho gayi.”</p>
+      <div class="who">— Neeraj, Ranchi</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq">
+  <div class="section-head"><h2>FAQs</h2></div>
+  <details>
+    <summary>Booking fee kyun lagta hai?</summary>
+    <p>Platform ko run karne (infra, verification, support) ke liye minimal ₹10 fee.</p>
+  </details>
+  <details>
+    <summary>Payment kaise hoga?</summary>
+    <p>Cash/UPI on completion. Jaldi hi in-app online payments add honge.</p>
+  </details>
+  <details>
+    <summary>Providers ka verification?</summary>
+    <p>Phone, ID, aur service history verify karke "Verified" badge diya jata hai.</p>
+  </details>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta-box">
+    <h3>Are you a service provider?</h3>
+    <p>Free me register kijiye aur apne sheher me zyada customers paaiye.</p>
+    <a class="cta-btn" routerLink="/provider/register">Start Free</a>
+  </div>
+</section>

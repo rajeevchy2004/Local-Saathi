@@ -1,0 +1,722 @@
+{
+  "categories": [
+    {
+      "id": "salon",
+      "name": "Salon & Beauty",
+      "icon": "content_cut",
+      "services": [
+        {
+          "id": "haircut",
+          "name": "Hair Cut & Styling",
+          "description": "Professional hair cutting and styling services",
+          "price": "₹200-800",
+          "providers": [
+            {"id": "p1", "name": "Raj Hair Studio", "image": "https://via.placeholder.com/300x200", "description": "Expert hair cutting with 10+ years experience", "price": "₹300", "rating": 4.5, "location": "Sector 15"},
+            {"id": "p2", "name": "Style Zone", "image": "https://via.placeholder.com/300x200", "description": "Modern hair styling and cutting", "price": "₹250", "rating": 4.2, "location": "Sector 22"},
+            {"id": "p3", "name": "Crown Salon", "image": "https://via.placeholder.com/300x200", "description": "Premium hair care services", "price": "₹400", "rating": 4.7, "location": "Sector 18"}
+          ]
+        },
+        {
+          "id": "facial",
+          "name": "Facial & Skincare",
+          "description": "Deep cleansing facial and skincare treatments",
+          "price": "₹400-1200",
+          "providers": [
+            {"id": "p4", "name": "Glow Beauty", "image": "https://via.placeholder.com/300x200", "description": "Premium facial treatments", "price": "₹600", "rating": 4.6, "location": "Sector 12"},
+            {"id": "p5", "name": "Radiance Spa", "image": "https://via.placeholder.com/300x200", "description": "Luxury skincare services", "price": "₹800", "rating": 4.8, "location": "Sector 25"}
+          ]
+        },
+        {
+          "id": "massage",
+          "name": "Body Massage",
+          "description": "Relaxing full body and head massage",
+          "price": "₹300-800",
+          "providers": [
+            {"id": "p6", "name": "Relax Spa", "image": "https://via.placeholder.com/300x200", "description": "Professional massage therapy", "price": "₹500", "rating": 4.7, "location": "Sector 18"},
+            {"id": "p7", "name": "Wellness Center", "image": "https://via.placeholder.com/300x200", "description": "Therapeutic massage services", "price": "₹400", "rating": 4.4, "location": "Sector 30"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plumber",
+      "name": "Plumbing",
+      "icon": "plumbing",
+      "services": [
+        {
+          "id": "pipe-repair",
+          "name": "Pipe Repair & Installation",
+          "description": "Fix leaking pipes and install new plumbing",
+          "price": "₹300-1500",
+          "providers": [
+            {"id": "p8", "name": "Quick Fix Plumbing", "image": "https://via.placeholder.com/300x200", "description": "24/7 emergency plumbing service", "price": "₹500", "rating": 4.3, "location": "Sector 25"},
+            {"id": "p9", "name": "Home Plumbers", "image": "https://via.placeholder.com/300x200", "description": "Professional plumbing solutions", "price": "₹400", "rating": 4.1, "location": "Sector 30"},
+            {"id": "p10", "name": "Expert Pipes", "image": "https://via.placeholder.com/300x200", "description": "Reliable plumbing services", "price": "₹350", "rating": 4.5, "location": "Sector 12"}
+          ]
+        },
+        {
+          "id": "bathroom-fitting",
+          "name": "Bathroom Fitting",
+          "description": "Complete bathroom installation and fitting",
+          "price": "₹2000-8000",
+          "providers": [
+            {"id": "p11", "name": "Bathroom Experts", "image": "https://via.placeholder.com/300x200", "description": "Complete bathroom solutions", "price": "₹3000", "rating": 4.6, "location": "Sector 35"},
+            {"id": "p12", "name": "Sanitary Works", "image": "https://via.placeholder.com/300x200", "description": "Professional bathroom fitting", "price": "₹2500", "rating": 4.2, "location": "Sector 40"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electrician",
+      "name": "Electrical",
+      "icon": "electrical_services",
+      "services": [
+        {
+          "id": "wiring",
+          "name": "House Wiring",
+          "description": "Complete electrical wiring and rewiring",
+          "price": "₹1000-5000",
+          "providers": [
+            {"id": "p13", "name": "Power Solutions", "image": "https://via.placeholder.com/300x200", "description": "Licensed electrical contractors", "price": "₹2500", "rating": 4.8, "location": "Sector 35"},
+            {"id": "p14", "name": "Electric Care", "image": "https://via.placeholder.com/300x200", "description": "Professional electrical services", "price": "₹2000", "rating": 4.4, "location": "Sector 40"}
+          ]
+        },
+        {
+          "id": "appliance-repair",
+          "name": "Appliance Repair",
+          "description": "Repair of electrical appliances and devices",
+          "price": "₹200-1000",
+          "providers": [
+            {"id": "p15", "name": "Fix It Fast", "image": "https://via.placeholder.com/300x200", "description": "Quick appliance repair", "price": "₹300", "rating": 4.3, "location": "Sector 20"},
+            {"id": "p16", "name": "Tech Repair", "image": "https://via.placeholder.com/300x200", "description": "Expert appliance services", "price": "₹400", "rating": 4.6, "location": "Sector 28"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cleaning",
+      "name": "Cleaning Services",
+      "icon": "cleaning_services",
+      "services": [
+        {
+          "id": "house-cleaning",
+          "name": "House Deep Cleaning",
+          "description": "Complete house deep cleaning service",
+          "price": "₹800-2500",
+          "providers": [
+            {"id": "p17", "name": "Clean Pro", "image": "https://via.placeholder.com/300x200", "description": "Professional house cleaning", "price": "₹1200", "rating": 4.5, "location": "Sector 45"},
+            {"id": "p18", "name": "Sparkle Clean", "image": "https://via.placeholder.com/300x200", "description": "Premium cleaning services", "price": "₹1500", "rating": 4.7, "location": "Sector 50"}
+          ]
+        },
+        {
+          "id": "office-cleaning",
+          "name": "Office Cleaning",
+          "description": "Commercial office cleaning services",
+          "price": "₹1000-3000",
+          "providers": [
+            {"id": "p19", "name": "Office Care", "image": "https://via.placeholder.com/300x200", "description": "Commercial cleaning experts", "price": "₹1800", "rating": 4.4, "location": "Sector 62"},
+            {"id": "p20", "name": "Business Clean", "image": "https://via.placeholder.com/300x200", "description": "Professional office maintenance", "price": "₹2000", "rating": 4.6, "location": "Sector 58"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "carpenter",
+      "name": "Carpentry",
+      "icon": "handyman",
+      "services": [
+        {
+          "id": "furniture-repair",
+          "name": "Furniture Repair",
+          "description": "Repair and restoration of wooden furniture",
+          "price": "₹500-2000",
+          "providers": [
+            {"id": "p21", "name": "Wood Works", "image": "https://via.placeholder.com/300x200", "description": "Expert furniture repair", "price": "₹800", "rating": 4.6, "location": "Sector 50"},
+            {"id": "p22", "name": "Craft Masters", "image": "https://via.placeholder.com/300x200", "description": "Quality woodwork services", "price": "₹700", "rating": 4.3, "location": "Sector 42"}
+          ]
+        },
+        {
+          "id": "custom-furniture",
+          "name": "Custom Furniture",
+          "description": "Made-to-order furniture and cabinets",
+          "price": "₹3000-15000",
+          "providers": [
+            {"id": "p23", "name": "Custom Craft", "image": "https://via.placeholder.com/300x200", "description": "Bespoke furniture makers", "price": "₹5000", "rating": 4.8, "location": "Sector 38"},
+            {"id": "p24", "name": "Design Wood", "image": "https://via.placeholder.com/300x200", "description": "Custom furniture solutions", "price": "₹4500", "rating": 4.5, "location": "Sector 33"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "painter",
+      "name": "Painting",
+      "icon": "format_paint",
+      "services": [
+        {
+          "id": "wall-painting",
+          "name": "Wall Painting",
+          "description": "Interior and exterior wall painting",
+          "price": "₹15-30 per sq ft",
+          "providers": [
+            {"id": "p25", "name": "Color Magic", "image": "https://via.placeholder.com/300x200", "description": "Professional painting contractors", "price": "₹20 per sq ft", "rating": 4.7, "location": "Sector 55"},
+            {"id": "p26", "name": "Paint Masters", "image": "https://via.placeholder.com/300x200", "description": "Quality painting services", "price": "₹18 per sq ft", "rating": 4.4, "location": "Sector 48"}
+          ]
+        },
+        {
+          "id": "texture-painting",
+          "name": "Texture Painting",
+          "description": "Decorative texture and design painting",
+          "price": "₹25-50 per sq ft",
+          "providers": [
+            {"id": "p27", "name": "Art Walls", "image": "https://via.placeholder.com/300x200", "description": "Creative texture painting", "price": "₹35 per sq ft", "rating": 4.6, "location": "Sector 60"},
+            {"id": "p28", "name": "Design Paint", "image": "https://via.placeholder.com/300x200", "description": "Artistic wall solutions", "price": "₹30 per sq ft", "rating": 4.5, "location": "Sector 52"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ac-repair",
+      "name": "AC Repair",
+      "icon": "ac_unit",
+      "services": [
+        {
+          "id": "ac-service",
+          "name": "AC Service & Repair",
+          "description": "Air conditioner servicing and repair",
+          "price": "₹300-1500",
+          "providers": [
+            {"id": "p29", "name": "Cool Care", "image": "https://via.placeholder.com/300x200", "description": "AC repair specialists", "price": "₹500", "rating": 4.5, "location": "Sector 25"},
+            {"id": "p30", "name": "Chill Fix", "image": "https://via.placeholder.com/300x200", "description": "Professional AC services", "price": "₹450", "rating": 4.3, "location": "Sector 32"}
+          ]
+        },
+        {
+          "id": "ac-installation",
+          "name": "AC Installation",
+          "description": "New air conditioner installation",
+          "price": "₹1500-3000",
+          "providers": [
+            {"id": "p31", "name": "Install Pro", "image": "https://via.placeholder.com/300x200", "description": "Expert AC installation", "price": "₹2000", "rating": 4.7, "location": "Sector 28"},
+            {"id": "p32", "name": "Cool Install", "image": "https://via.placeholder.com/300x200", "description": "Professional installation service", "price": "₹1800", "rating": 4.4, "location": "Sector 35"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tutor",
+      "name": "Tutoring",
+      "icon": "school",
+      "services": [
+        {
+          "id": "home-tuition",
+          "name": "Home Tuition",
+          "description": "Private tutoring at your home",
+          "price": "₹500-2000 per month",
+          "providers": [
+            {"id": "p33", "name": "Smart Tutors", "image": "https://via.placeholder.com/300x200", "description": "Experienced home tutors", "price": "₹800 per month", "rating": 4.6, "location": "Sector 15"},
+            {"id": "p34", "name": "Learn Easy", "image": "https://via.placeholder.com/300x200", "description": "Quality education at home", "price": "₹700 per month", "rating": 4.4, "location": "Sector 22"}
+          ]
+        },
+        {
+          "id": "online-classes",
+          "name": "Online Classes",
+          "description": "Virtual tutoring and online classes",
+          "price": "₹300-1500 per month",
+          "providers": [
+            {"id": "p35", "name": "Digital Learn", "image": "https://via.placeholder.com/300x200", "description": "Online education experts", "price": "₹600 per month", "rating": 4.5, "location": "Online"},
+            {"id": "p36", "name": "E-Tutor", "image": "https://via.placeholder.com/300x200", "description": "Interactive online learning", "price": "₹500 per month", "rating": 4.3, "location": "Online"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pest-control",
+      "name": "Pest Control",
+      "icon": "bug_report",
+      "services": [
+        {
+          "id": "general-pest",
+          "name": "General Pest Control",
+          "description": "Complete pest control and fumigation",
+          "price": "₹800-2500",
+          "providers": [
+            {"id": "p37", "name": "Pest Away", "image": "https://via.placeholder.com/300x200", "description": "Professional pest control", "price": "₹1200", "rating": 4.5, "location": "Sector 40"},
+            {"id": "p38", "name": "Bug Busters", "image": "https://via.placeholder.com/300x200", "description": "Effective pest solutions", "price": "₹1000", "rating": 4.3, "location": "Sector 45"}
+          ]
+        },
+        {
+          "id": "termite-control",
+          "name": "Termite Control",
+          "description": "Specialized termite treatment and prevention",
+          "price": "₹1500-4000",
+          "providers": [
+            {"id": "p39", "name": "Termite Shield", "image": "https://via.placeholder.com/300x200", "description": "Termite control specialists", "price": "₹2500", "rating": 4.7, "location": "Sector 38"},
+            {"id": "p40", "name": "Wood Guard", "image": "https://via.placeholder.com/300x200", "description": "Termite prevention experts", "price": "₹2200", "rating": 4.4, "location": "Sector 42"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "appliance-repair",
+      "name": "Appliance Repair",
+      "icon": "build",
+      "services": [
+        {
+          "id": "washing-machine",
+          "name": "Washing Machine Repair",
+          "description": "Repair and maintenance of washing machines",
+          "price": "₹300-1200",
+          "providers": [
+            {"id": "p41", "name": "Wash Fix", "image": "https://via.placeholder.com/300x200", "description": "Washing machine specialists", "price": "₹500", "rating": 4.4, "location": "Sector 30"},
+            {"id": "p42", "name": "Appliance Care", "image": "https://via.placeholder.com/300x200", "description": "Home appliance experts", "price": "₹450", "rating": 4.2, "location": "Sector 35"}
+          ]
+        },
+        {
+          "id": "refrigerator-repair",
+          "name": "Refrigerator Repair",
+          "description": "Fridge and refrigerator repair services",
+          "price": "₹400-1500",
+          "providers": [
+            {"id": "p43", "name": "Cool Repair", "image": "https://via.placeholder.com/300x200", "description": "Refrigerator repair experts", "price": "₹600", "rating": 4.6, "location": "Sector 28"},
+            {"id": "p44", "name": "Fridge Fix", "image": "https://via.placeholder.com/300x200", "description": "Professional fridge services", "price": "₹550", "rating": 4.3, "location": "Sector 33"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gardening",
+      "name": "Gardening",
+      "icon": "local_florist",
+      "services": [
+        {
+          "id": "garden-maintenance",
+          "name": "Garden Maintenance",
+          "description": "Regular garden care and maintenance",
+          "price": "₹500-1500 per visit",
+          "providers": [
+            {"id": "p45", "name": "Green Thumb", "image": "https://via.placeholder.com/300x200", "description": "Professional gardening services", "price": "₹800 per visit", "rating": 4.5, "location": "Sector 50"},
+            {"id": "p46", "name": "Garden Care", "image": "https://via.placeholder.com/300x200", "description": "Expert plant care", "price": "₹700 per visit", "rating": 4.3, "location": "Sector 45"}
+          ]
+        },
+        {
+          "id": "landscaping",
+          "name": "Landscaping",
+          "description": "Garden design and landscaping services",
+          "price": "₹2000-8000",
+          "providers": [
+            {"id": "p47", "name": "Landscape Pro", "image": "https://via.placeholder.com/300x200", "description": "Professional landscaping", "price": "₹4000", "rating": 4.7, "location": "Sector 55"},
+            {"id": "p48", "name": "Garden Design", "image": "https://via.placeholder.com/300x200", "description": "Creative garden solutions", "price": "₹3500", "rating": 4.4, "location": "Sector 48"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "name": "Security Services",
+      "icon": "security",
+      "services": [
+        {
+          "id": "security-guard",
+          "name": "Security Guard",
+          "description": "Professional security guard services",
+          "price": "₹8000-15000 per month",
+          "providers": [
+            {"id": "p49", "name": "Safe Guard", "image": "https://via.placeholder.com/300x200", "description": "Trained security personnel", "price": "₹10000 per month", "rating": 4.5, "location": "Sector 62"},
+            {"id": "p50", "name": "Secure Pro", "image": "https://via.placeholder.com/300x200", "description": "Professional security services", "price": "₹9500 per month", "rating": 4.3, "location": "Sector 58"}
+          ]
+        },
+        {
+          "id": "cctv-installation",
+          "name": "CCTV Installation",
+          "description": "Security camera installation and setup",
+          "price": "₹3000-12000",
+          "providers": [
+            {"id": "p51", "name": "Eye Watch", "image": "https://via.placeholder.com/300x200", "description": "CCTV installation experts", "price": "₹5000", "rating": 4.6, "location": "Sector 40"},
+            {"id": "p52", "name": "Secure Vision", "image": "https://via.placeholder.com/300x200", "description": "Security camera specialists", "price": "₹4500", "rating": 4.4, "location": "Sector 35"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "catering",
+      "name": "Catering",
+      "icon": "restaurant",
+      "services": [
+        {
+          "id": "party-catering",
+          "name": "Party Catering",
+          "description": "Catering services for parties and events",
+          "price": "₹200-500 per person",
+          "providers": [
+            {"id": "p53", "name": "Tasty Bites", "image": "https://via.placeholder.com/300x200", "description": "Delicious party catering", "price": "₹300 per person", "rating": 4.5, "location": "Sector 25"},
+            {"id": "p54", "name": "Event Food", "image": "https://via.placeholder.com/300x200", "description": "Professional event catering", "price": "₹350 per person", "rating": 4.3, "location": "Sector 30"}
+          ]
+        },
+        {
+          "id": "home-chef",
+          "name": "Home Chef",
+          "description": "Personal chef services at your home",
+          "price": "₹500-1500 per meal",
+          "providers": [
+            {"id": "p55", "name": "Chef at Home", "image": "https://via.placeholder.com/300x200", "description": "Professional home cooking", "price": "₹800 per meal", "rating": 4.7, "location": "Sector 18"},
+            {"id": "p56", "name": "Cook Master", "image": "https://via.placeholder.com/300x200", "description": "Expert home chef services", "price": "₹700 per meal", "rating": 4.4, "location": "Sector 22"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "photography",
+      "name": "Photography",
+      "icon": "camera_alt",
+      "services": [
+        {
+          "id": "event-photography",
+          "name": "Event Photography",
+          "description": "Professional photography for events",
+          "price": "₹5000-20000",
+          "providers": [
+            {"id": "p57", "name": "Capture Moments", "image": "https://via.placeholder.com/300x200", "description": "Professional event photography", "price": "₹8000", "rating": 4.6, "location": "Sector 45"},
+            {"id": "p58", "name": "Photo Pro", "image": "https://via.placeholder.com/300x200", "description": "Creative photography services", "price": "₹7500", "rating": 4.4, "location": "Sector 38"}
+          ]
+        },
+        {
+          "id": "portrait-photography",
+          "name": "Portrait Photography",
+          "description": "Professional portrait and family photography",
+          "price": "₹2000-8000",
+          "providers": [
+            {"id": "p59", "name": "Portrait Plus", "image": "https://via.placeholder.com/300x200", "description": "Beautiful portrait photography", "price": "₹3500", "rating": 4.5, "location": "Sector 32"},
+            {"id": "p60", "name": "Family Shots", "image": "https://via.placeholder.com/300x200", "description": "Family photography specialists", "price": "₹3000", "rating": 4.3, "location": "Sector 28"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fitness",
+      "name": "Fitness Training",
+      "icon": "fitness_center",
+      "services": [
+        {
+          "id": "personal-trainer",
+          "name": "Personal Trainer",
+          "description": "One-on-one fitness training at home",
+          "price": "₹1000-3000 per session",
+          "providers": [
+            {"id": "p61", "name": "Fit Coach", "image": "https://via.placeholder.com/300x200", "description": "Certified personal trainer", "price": "₹1500 per session", "rating": 4.6, "location": "Sector 50"},
+            {"id": "p62", "name": "Health Guru", "image": "https://via.placeholder.com/300x200", "description": "Professional fitness coach", "price": "₹1200 per session", "rating": 4.4, "location": "Sector 42"}
+          ]
+        },
+        {
+          "id": "yoga-instructor",
+          "name": "Yoga Instructor",
+          "description": "Professional yoga classes at home",
+          "price": "₹500-1500 per session",
+          "providers": [
+            {"id": "p63", "name": "Zen Yoga", "image": "https://via.placeholder.com/300x200", "description": "Experienced yoga instructor", "price": "₹800 per session", "rating": 4.7, "location": "Sector 35"},
+            {"id": "p64", "name": "Peaceful Mind", "image": "https://via.placeholder.com/300x200", "description": "Holistic yoga practice", "price": "₹700 per session", "rating": 4.5, "location": "Sector 40"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pet-care",
+      "name": "Pet Care",
+      "icon": "pets",
+      "services": [
+        {
+          "id": "pet-grooming",
+          "name": "Pet Grooming",
+          "description": "Professional pet grooming and bathing",
+          "price": "₹500-1500",
+          "providers": [
+            {"id": "p65", "name": "Pet Paradise", "image": "https://via.placeholder.com/300x200", "description": "Professional pet grooming", "price": "₹800", "rating": 4.5, "location": "Sector 25"},
+            {"id": "p66", "name": "Furry Friends", "image": "https://via.placeholder.com/300x200", "description": "Caring pet grooming services", "price": "₹700", "rating": 4.3, "location": "Sector 30"}
+          ]
+        },
+        {
+          "id": "pet-sitting",
+          "name": "Pet Sitting",
+          "description": "Pet care and sitting services",
+          "price": "₹300-800 per day",
+          "providers": [
+            {"id": "p67", "name": "Pet Sitters", "image": "https://via.placeholder.com/300x200", "description": "Reliable pet sitting service", "price": "₹500 per day", "rating": 4.6, "location": "Sector 18"},
+            {"id": "p68", "name": "Animal Care", "image": "https://via.placeholder.com/300x200", "description": "Professional pet care", "price": "₹450 per day", "rating": 4.4, "location": "Sector 22"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interior-design",
+      "name": "Interior Design",
+      "icon": "design_services",
+      "services": [
+        {
+          "id": "home-design",
+          "name": "Home Interior Design",
+          "description": "Complete home interior design services",
+          "price": "₹50000-200000",
+          "providers": [
+            {"id": "p69", "name": "Design Studio", "image": "https://via.placeholder.com/300x200", "description": "Creative interior solutions", "price": "₹80000", "rating": 4.7, "location": "Sector 60"},
+            {"id": "p70", "name": "Space Craft", "image": "https://via.placeholder.com/300x200", "description": "Modern interior design", "price": "₹75000", "rating": 4.5, "location": "Sector 55"}
+          ]
+        },
+        {
+          "id": "office-design",
+          "name": "Office Interior Design",
+          "description": "Commercial office interior design",
+          "price": "₹80000-300000",
+          "providers": [
+            {"id": "p71", "name": "Corporate Design", "image": "https://via.placeholder.com/300x200", "description": "Professional office interiors", "price": "₹120000", "rating": 4.6, "location": "Sector 62"},
+            {"id": "p72", "name": "Work Space", "image": "https://via.placeholder.com/300x200", "description": "Functional office design", "price": "₹100000", "rating": 4.4, "location": "Sector 58"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "laundry",
+      "name": "Laundry Services",
+      "icon": "local_laundry_service",
+      "services": [
+        {
+          "id": "pickup-delivery",
+          "name": "Pickup & Delivery",
+          "description": "Laundry pickup and delivery service",
+          "price": "₹50-150 per kg",
+          "providers": [
+            {"id": "p73", "name": "Quick Wash", "image": "https://via.placeholder.com/300x200", "description": "Fast laundry service", "price": "₹80 per kg", "rating": 4.4, "location": "Sector 35"},
+            {"id": "p74", "name": "Clean Express", "image": "https://via.placeholder.com/300x200", "description": "Professional laundry care", "price": "₹70 per kg", "rating": 4.2, "location": "Sector 40"}
+          ]
+        },
+        {
+          "id": "dry-cleaning",
+          "name": "Dry Cleaning",
+          "description": "Professional dry cleaning services",
+          "price": "₹100-500 per piece",
+          "providers": [
+            {"id": "p75", "name": "Dry Clean Pro", "image": "https://via.placeholder.com/300x200", "description": "Expert dry cleaning", "price": "₹200 per piece", "rating": 4.6, "location": "Sector 28"},
+            {"id": "p76", "name": "Premium Clean", "image": "https://via.placeholder.com/300x200", "description": "Quality dry cleaning", "price": "₹180 per piece", "rating": 4.3, "location": "Sector 32"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "packers-movers",
+      "name": "Packers & Movers",
+      "icon": "local_shipping",
+      "services": [
+        {
+          "id": "home-shifting",
+          "name": "Home Shifting",
+          "description": "Complete household shifting services",
+          "price": "₹5000-25000",
+          "providers": [
+            {"id": "p77", "name": "Safe Move", "image": "https://via.placeholder.com/300x200", "description": "Reliable moving services", "price": "₹12000", "rating": 4.5, "location": "Sector 45"},
+            {"id": "p78", "name": "Quick Shift", "image": "https://via.placeholder.com/300x200", "description": "Professional packers", "price": "₹10000", "rating": 4.3, "location": "Sector 50"}
+          ]
+        },
+        {
+          "id": "office-relocation",
+          "name": "Office Relocation",
+          "description": "Commercial office moving services",
+          "price": "₹15000-50000",
+          "providers": [
+            {"id": "p79", "name": "Office Movers", "image": "https://via.placeholder.com/300x200", "description": "Commercial moving experts", "price": "₹25000", "rating": 4.6, "location": "Sector 62"},
+            {"id": "p80", "name": "Business Shift", "image": "https://via.placeholder.com/300x200", "description": "Professional office relocation", "price": "₹22000", "rating": 4.4, "location": "Sector 58"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computer-repair",
+      "name": "Computer Repair",
+      "icon": "computer",
+      "services": [
+        {
+          "id": "laptop-repair",
+          "name": "Laptop Repair",
+          "description": "Laptop and notebook repair services",
+          "price": "₹500-3000",
+          "providers": [
+            {"id": "p81", "name": "Tech Fix", "image": "https://via.placeholder.com/300x200", "description": "Laptop repair specialists", "price": "₹800", "rating": 4.5, "location": "Sector 30"},
+            {"id": "p82", "name": "Laptop Care", "image": "https://via.placeholder.com/300x200", "description": "Professional laptop services", "price": "₹700", "rating": 4.3, "location": "Sector 35"}
+          ]
+        },
+        {
+          "id": "data-recovery",
+          "name": "Data Recovery",
+          "description": "Data recovery and backup services",
+          "price": "₹1000-5000",
+          "providers": [
+            {"id": "p83", "name": "Data Rescue", "image": "https://via.placeholder.com/300x200", "description": "Data recovery experts", "price": "₹2000", "rating": 4.7, "location": "Sector 25"},
+            {"id": "p84", "name": "Recover Pro", "image": "https://via.placeholder.com/300x200", "description": "Professional data recovery", "price": "₹1800", "rating": 4.4, "location": "Sector 28"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mobile-repair",
+      "name": "Mobile Repair",
+      "icon": "phone_android",
+      "services": [
+        {
+          "id": "screen-repair",
+          "name": "Screen Repair",
+          "description": "Mobile phone screen replacement",
+          "price": "₹800-3000",
+          "providers": [
+            {"id": "p85", "name": "Screen Fix", "image": "https://via.placeholder.com/300x200", "description": "Mobile screen specialists", "price": "₹1200", "rating": 4.4, "location": "Sector 22"},
+            {"id": "p86", "name": "Phone Care", "image": "https://via.placeholder.com/300x200", "description": "Professional mobile repair", "price": "₹1000", "rating": 4.2, "location": "Sector 25"}
+          ]
+        },
+        {
+          "id": "software-repair",
+          "name": "Software Repair",
+          "description": "Mobile software and OS repair",
+          "price": "₹300-1000",
+          "providers": [
+            {"id": "p87", "name": "Software Pro", "image": "https://via.placeholder.com/300x200", "description": "Mobile software experts", "price": "₹500", "rating": 4.5, "location": "Sector 18"},
+            {"id": "p88", "name": "OS Fix", "image": "https://via.placeholder.com/300x200", "description": "Software repair specialists", "price": "₹450", "rating": 4.3, "location": "Sector 20"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "event-planning",
+      "name": "Event Planning",
+      "icon": "event",
+      "services": [
+        {
+          "id": "wedding-planning",
+          "name": "Wedding Planning",
+          "description": "Complete wedding planning and management",
+          "price": "₹50000-300000",
+          "providers": [
+            {"id": "p89", "name": "Dream Weddings", "image": "https://via.placeholder.com/300x200", "description": "Perfect wedding planning", "price": "₹150000", "rating": 4.8, "location": "Sector 55"},
+            {"id": "p90", "name": "Wedding Bliss", "image": "https://via.placeholder.com/300x200", "description": "Memorable wedding events", "price": "₹120000", "rating": 4.6, "location": "Sector 48"}
+          ]
+        },
+        {
+          "id": "birthday-party",
+          "name": "Birthday Party Planning",
+          "description": "Birthday party organization and decoration",
+          "price": "₹5000-25000",
+          "providers": [
+            {"id": "p91", "name": "Party Perfect", "image": "https://via.placeholder.com/300x200", "description": "Amazing birthday parties", "price": "₹12000", "rating": 4.5, "location": "Sector 40"},
+            {"id": "p92", "name": "Celebrate Fun", "image": "https://via.placeholder.com/300x200", "description": "Creative party planning", "price": "₹10000", "rating": 4.3, "location": "Sector 35"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "legal-services",
+      "name": "Legal Services",
+      "icon": "gavel",
+      "services": [
+        {
+          "id": "legal-consultation",
+          "name": "Legal Consultation",
+          "description": "Professional legal advice and consultation",
+          "price": "₹1000-5000 per session",
+          "providers": [
+            {"id": "p93", "name": "Law Experts", "image": "https://via.placeholder.com/300x200", "description": "Experienced legal advisors", "price": "₹2000 per session", "rating": 4.6, "location": "Sector 62"},
+            {"id": "p94", "name": "Legal Aid", "image": "https://via.placeholder.com/300x200", "description": "Professional legal services", "price": "₹1800 per session", "rating": 4.4, "location": "Sector 58"}
+          ]
+        },
+        {
+          "id": "document-drafting",
+          "name": "Document Drafting",
+          "description": "Legal document preparation and drafting",
+          "price": "₹500-3000 per document",
+          "providers": [
+            {"id": "p95", "name": "Doc Drafters", "image": "https://via.placeholder.com/300x200", "description": "Legal document specialists", "price": "₹1200 per document", "rating": 4.5, "location": "Sector 45"},
+            {"id": "p96", "name": "Legal Docs", "image": "https://via.placeholder.com/300x200", "description": "Professional document services", "price": "₹1000 per document", "rating": 4.3, "location": "Sector 50"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grocery",
+      "name": "Grocery Delivery",
+      "icon": "shopping_cart",
+      "services": [
+        {
+          "id": "daily-essentials",
+          "name": "Daily Essentials",
+          "description": "Rice, dal, oil, spices and daily grocery items",
+          "price": "₹50-2000",
+          "providers": [
+            {"id": "p97", "name": "Fresh Mart", "image": "https://via.placeholder.com/300x200", "description": "Quality grocery delivery", "price": "Free delivery above ₹500", "rating": 4.5, "location": "Sector 25"},
+            {"id": "p98", "name": "Quick Grocery", "image": "https://via.placeholder.com/300x200", "description": "30-min grocery delivery", "price": "₹30 delivery charge", "rating": 4.3, "location": "Sector 30"},
+            {"id": "p109", "name": "Daily Needs", "image": "https://via.placeholder.com/300x200", "description": "Fresh grocery at your doorstep", "price": "Free delivery above ₹300", "rating": 4.4, "location": "Sector 28"}
+          ]
+        },
+        {
+          "id": "bulk-orders",
+          "name": "Bulk Orders",
+          "description": "Monthly grocery and bulk item delivery",
+          "price": "₹1000-10000",
+          "providers": [
+            {"id": "p99", "name": "Wholesale Direct", "image": "https://via.placeholder.com/300x200", "description": "Bulk grocery supplier", "price": "Free delivery above ₹2000", "rating": 4.6, "location": "Sector 40"},
+            {"id": "p100", "name": "Family Pack", "image": "https://via.placeholder.com/300x200", "description": "Monthly grocery packages", "price": "₹50 delivery charge", "rating": 4.4, "location": "Sector 35"},
+            {"id": "p110", "name": "Bulk Bazaar", "image": "https://via.placeholder.com/300x200", "description": "Wholesale grocery supplier", "price": "Free delivery above ₹1500", "rating": 4.5, "location": "Sector 42"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ecommerce",
+      "name": "E-commerce",
+      "icon": "storefront",
+      "services": [
+        {
+          "id": "electronics",
+          "name": "Electronics",
+          "description": "Mobile, laptop, TV and electronic gadgets",
+          "price": "₹500-50000",
+          "providers": [
+            {"id": "p101", "name": "Tech Store", "image": "https://via.placeholder.com/300x200", "description": "Latest electronics and gadgets", "price": "Free delivery above ₹1000", "rating": 4.7, "location": "Sector 62"},
+            {"id": "p102", "name": "Digital World", "image": "https://via.placeholder.com/300x200", "description": "Electronics with warranty", "price": "₹100 delivery charge", "rating": 4.5, "location": "Sector 58"},
+            {"id": "p111", "name": "Gadget Hub", "image": "https://via.placeholder.com/300x200", "description": "Latest electronics and accessories", "price": "Free delivery above ₹1500", "rating": 4.6, "location": "Sector 55"}
+          ]
+        },
+        {
+          "id": "fashion",
+          "name": "Fashion & Clothing",
+          "description": "Clothes, shoes, accessories and fashion items",
+          "price": "₹200-5000",
+          "providers": [
+            {"id": "p103", "name": "Style Hub", "image": "https://via.placeholder.com/300x200", "description": "Trendy fashion collection", "price": "Free delivery above ₹799", "rating": 4.4, "location": "Sector 45"},
+            {"id": "p104", "name": "Fashion Point", "image": "https://via.placeholder.com/300x200", "description": "Quality clothing and accessories", "price": "₹50 delivery charge", "rating": 4.2, "location": "Sector 50"},
+            {"id": "p112", "name": "Trendy Closet", "image": "https://via.placeholder.com/300x200", "description": "Latest fashion trends and styles", "price": "Free delivery above ₹999", "rating": 4.3, "location": "Sector 48"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vegetables",
+      "name": "Fresh Vegetables",
+      "icon": "eco",
+      "services": [
+        {
+          "id": "daily-vegetables",
+          "name": "Daily Vegetables",
+          "description": "Fresh vegetables delivered daily to your doorstep",
+          "price": "₹50-500",
+          "providers": [
+            {"id": "p105", "name": "Farm Fresh", "image": "https://via.placeholder.com/300x200", "description": "Direct from farm vegetables", "price": "Free delivery above ₹200", "rating": 4.6, "location": "Sector 20"},
+            {"id": "p106", "name": "Green Basket", "image": "https://via.placeholder.com/300x200", "description": "Organic vegetables supplier", "price": "₹25 delivery charge", "rating": 4.5, "location": "Sector 25"}
+          ]
+        },
+        {
+          "id": "organic-vegetables",
+          "name": "Organic Vegetables",
+          "description": "Pesticide-free organic vegetables",
+          "price": "₹100-800",
+          "providers": [
+            {"id": "p107", "name": "Organic Valley", "image": "https://via.placeholder.com/300x200", "description": "Certified organic vegetables", "price": "Free delivery above ₹300", "rating": 4.8, "location": "Sector 15"},
+            {"id": "p108", "name": "Pure Greens", "image": "https://via.placeholder.com/300x200", "description": "Premium organic produce", "price": "₹40 delivery charge", "rating": 4.7, "location": "Sector 18"}
+          ]
+        }
+      ]
+    }
+  ]
+}

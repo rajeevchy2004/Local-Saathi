@@ -1,0 +1,210 @@
+<div class="best-offers-page">
+  <!-- Hero Section -->
+  <div class="offers-hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Best Offers & Deals</h1>
+        <p>Discover the most popular services and top-rated providers with exclusive offers</p>
+        <div class="hero-badges">
+          <div class="badge">
+            <span class="material-icons">verified</span>
+            Verified Providers
+          </div>
+          <div class="badge">
+            <span class="material-icons">star</span>
+            Top Rated Services
+          </div>
+          <div class="badge">
+            <span class="material-icons">local_offer</span>
+            Special Discounts
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Special Offers Section -->
+    <div class="section">
+      <div class="section-header">
+        <h2>Special Offers</h2>
+        <p>Limited time deals you don't want to miss</p>
+        
+        <!-- Search Bar -->
+        <div class="search-section">
+          <div class="search-box">
+            <span class="material-icons">search</span>
+            <input 
+              type="text" 
+              placeholder="Search offers and services..."
+              [(ngModel)]="searchQuery"
+              (input)="onSearch()">
+          </div>
+        </div>
+      </div>
+      
+      <div class="offers-grid">
+        <div *ngFor="let offer of specialOffers" class="offer-card" [style.border-left-color]="offer.color">
+          <div class="offer-icon" [style.background-color]="offer.color">
+            <span class="material-icons">{{ offer.icon }}</span>
+          </div>
+          <div class="offer-content">
+            <h3>{{ offer.title }}</h3>
+            <p>{{ offer.description }}</p>
+            <div class="offer-details">
+              <span class="discount" [style.color]="offer.color">{{ offer.discount }}</span>
+              <span class="validity">Valid till {{ offer.validTill }}</span>
+            </div>
+          </div>
+          <div class="offer-action">
+            <button class="claim-btn" [style.background-color]="offer.color">
+              Claim Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Best Services Section -->
+    <div class="section">
+      <div class="section-header">
+        <h2>Most Popular Services</h2>
+        <p>Services with highest ratings and most bookings</p>
+      </div>
+      
+      <div class="services-grid">
+        <div *ngFor="let service of filteredServices" class="service-offer-card" (click)="onServiceClick(service)">
+          <div class="service-header">
+            <div class="service-icon">
+              <span class="material-icons">{{ service.categoryIcon }}</span>
+            </div>
+            <div class="popularity-badge">
+              <span class="material-icons">trending_up</span>
+              Popular
+            </div>
+          </div>
+          
+          <div class="service-info">
+            <h3>{{ service.name }}</h3>
+            <p class="category">{{ service.categoryName }}</p>
+            <p class="description">{{ service.description }}</p>
+            
+            <div class="service-stats">
+              <div class="stat">
+                <span class="material-icons">star</span>
+                <span>{{ getAverageRating(service.providers) }}</span>
+              </div>
+              <div class="stat">
+                <span class="material-icons">people</span>
+                <span>{{ service.providers.length }} providers</span>
+              </div>
+              <div class="stat">
+                <span class="material-icons">payments</span>
+                <span>{{ service.price }}</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="service-action">
+            <button class="book-now-btn">
+              <span class="material-icons">calendar_today</span>
+              Book Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Providers Section -->
+    <div class="section">
+      <div class="section-header">
+        <h2>Top Rated Providers</h2>
+        <p>Highest rated service providers across all categories</p>
+      </div>
+      
+      <div class="providers-grid">
+        <div *ngFor="let provider of filteredProviders" class="provider-offer-card" (click)="onProviderClick(provider)">
+          <div class="provider-header">
+            <div class="provider-avatar">
+              {{ provider.name.charAt(0) }}
+            </div>
+            <div class="rating-badge">
+              <span class="material-icons">star</span>
+              {{ provider.rating }}
+            </div>
+          </div>
+          
+          <div class="provider-info">
+            <h3>{{ provider.name }}</h3>
+            <p class="service-type">{{ provider.serviceName }}</p>
+            <p class="category">{{ provider.categoryName }}</p>
+            <p class="description">{{ provider.description }}</p>
+            
+            <div class="provider-details">
+              <div class="detail">
+                <span class="material-icons">location_on</span>
+                <span>{{ provider.location }}</span>
+              </div>
+              <div class="detail">
+                <span class="material-icons">payments</span>
+                <span>{{ provider.price }}</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="provider-action">
+            <button class="contact-btn">
+              <span class="material-icons">phone</span>
+              Contact
+            </button>
+            <button class="book-btn">
+              <span class="material-icons">calendar_today</span>
+              Book
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Why Choose Us Section -->
+    <div class="section why-choose">
+      <div class="section-header">
+        <h2>Why Choose Our Best Offers?</h2>
+      </div>
+      
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <span class="material-icons">verified_user</span>
+          </div>
+          <h3>Verified Quality</h3>
+          <p>All providers are thoroughly verified and background checked</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <span class="material-icons">price_check</span>
+          </div>
+          <h3>Best Prices</h3>
+          <p>Competitive pricing with transparent costs and no hidden fees</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <span class="material-icons">support_agent</span>
+          </div>
+          <h3>24/7 Support</h3>
+          <p>Round the clock customer support for all your queries</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <span class="material-icons">schedule</span>
+          </div>
+          <h3>Quick Service</h3>
+          <p>Fast response times and same-day service availability</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

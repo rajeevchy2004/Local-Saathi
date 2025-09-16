@@ -1,0 +1,83 @@
+<div class="providers-page">
+  <div class="container">
+    <div class="header">
+      <button class="back-btn" (click)="goBack()">
+        <span class="material-icons">arrow_back</span>
+        Back to Services
+      </button>
+      
+      <div class="section-head" *ngIf="service">
+        <h2>{{ service.name }} Providers</h2>
+        <p class="muted">Choose from available service providers</p>
+      </div>
+    </div>
+    
+    <div class="providers-grid">
+      <div *ngFor="let provider of providers" class="provider-card">
+        <div class="provider-image">
+          <img [src]="provider.image" [alt]="provider.name">
+        </div>
+        
+        <div class="provider-content">
+          <h3>{{ provider.name }}</h3>
+          <p class="provider-desc">{{ provider.description }}</p>
+          
+          <div class="provider-meta">
+            <div class="price">{{ provider.price }}</div>
+            <div class="rating">
+              <span class="material-icons">star</span>
+              {{ provider.rating }}
+            </div>
+            <div class="location">
+              <span class="material-icons">location_on</span>
+              {{ provider.location }}
+            </div>
+          </div>
+          
+          <div class="provider-actions">
+            <button class="book-btn" (click)="onBookNow(provider)">
+              Book Now
+            </button>
+            <button class="contact-btn" (click)="onContact(provider)">
+              Contact
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Booking Modal -->
+<div class="modal-overlay" *ngIf="showBookingModal" (click)="closeModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>Book Service</h3>
+      <button class="close-btn" (click)="closeModal()">
+        <span class="material-icons">close</span>
+      </button>
+    </div>
+    
+    <div class="modal-body" *ngIf="selectedProvider">
+      <p>Booking service with <strong>{{ selectedProvider.name }}</strong></p>
+      <p>Service: <strong>{{ service?.name }}</strong></p>
+      <p>Price: <strong>{{ selectedProvider.price }}</strong></p>
+      
+      <div class="email-input">
+        <label>Your Email:</label>
+        <input 
+          type="email" 
+          [(ngModel)]="userEmail" 
+          placeholder="Enter your email address"
+          class="email-field">
+      </div>
+      
+      <button 
+        class="send-btn" 
+        (click)="sendBookingEmail()"
+        [disabled]="!userEmail">
+        Send Booking Request
+      </button>
+    </div>
+  </div>
+</div>
